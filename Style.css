@@ -1,0 +1,1826 @@
+/* ============================================================
+   COINUP — FOGLIO DI STILE UNIFICATO
+   Unisce:
+   - playcss.css           (pagina gioco)
+   - Style.css             (home)
+   - fiere.css             (pagina "Fiere ed Eventi")
+   - archivvideogiochi.css (pagina "Archivio Videogiochi")
+   - Consoleatchivio.css   (pagina articolo + archivi giochi/console)
+
+   Supporta classi kebab-case (.nav-list) e BEM (.nav__list).
+   I conflitti di omonimia sono risolti con :has() o scoping
+   esplicito su un contenitore padre.
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABILI
+   ============================================================ */
+:root {
+  /* --- Colori principali --- */
+  --color-bg: #0a0618;
+  --color-bg-footer: #130f27;
+  --color-surface: #150f2b;
+  --color-surface-2: #1c1638;
+  --color-card: #1e1342;
+  --color-card-light: #ffffff;
+  --color-text: #ffffff;
+  --color-text-muted: #c9c4dc;
+  --color-muted: #b8b3c7;
+  --color-accent: #b78cff;
+  --color-accent-strong: #a64dff;
+  --color-brand: #ffe600;
+  --color-brand-gold: #ffd700;
+  --color-line: #231d3d;
+  --color-border: #2c2547;
+  --color-border-soft: rgba(255, 255, 255, 0.1);
+
+  --color-footer-heading: #c792ff;
+  --color-subtitle: #e0e0e0;
+  --color-placeholder-bg: #2a2145;
+
+  /* Cornice giallo-oliva attorno alle immagini dell'articolo
+     (era usata ma non definita — fix) */
+
+
+  /* --- Colori pagina "Fiere ed Eventi" --- */
+  --color-event: #3b2750;
+  --color-event-hover: #47305f;
+
+  /* --- Alias per compatibilità --- */
+  --bg: var(--color-bg);
+  --text: var(--color-text);
+  --accent: var(--color-accent);
+  --surface: var(--color-surface);
+
+  /* --- Font --- */
+  --font-main: "Georama", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Rubik", "Georama", sans-serif;
+  --font-text: "Inter", sans-serif;
+  --font-pixel: "Press Start 2P", monospace;
+
+  /* --- Forme e spaziature --- */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+  --container: 860px;
+  --container-wide: 1000px;
+  --container-width: 1200px;
+  --gutter: 1.25rem;
+  --section-gap: 3rem;
+  --gap: 2rem;
+  --lift: -4px;
+  --transition: 0.2s ease;
+}
+
+
+/* ============================================================
+   2. RESET E BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+figure, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* ============================================================
+   3. UTILITÀ E CONTENITORI
+   ============================================================ */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+.container--wide {
+  width: min(100% - 2 * var(--gutter), var(--container-wide));
+}
+.container--max {
+  width: min(100% - 2 * var(--gutter), var(--container-width));
+}
+
+/* Contenitori con ruolo "inner" (header/footer archivio) */
+.header-container,
+.main-content,
+.footer-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.main-content { padding-block: 60px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  background: repeating-linear-gradient(
+    45deg,
+    #17102b,
+    #17102b 12px,
+    #1d1538 12px,
+    #1d1538 24px
+  );
+}
+
+
+/* ============================================================
+   4. ANIMAZIONI E PULSANTI
+   ============================================================ */
+.tile, .console, .more-link, .logo,
+.nav__list a, .nav-list a, .nav-link,
+.btn, .search-btn, .social-link,
+.console-link, .archive-card {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Card gioco (solo card con .card__body) */
+.card:has(.card__body) {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:has(.card__body):hover,
+.card:has(.card__body):focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .5);
+}
+
+.tile:hover, .console:hover,
+.tile:focus-visible, .console:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .5);
+}
+
+.more-link:hover, .more-link:focus-visible,
+.nav__list a:hover, .nav__list a:active,
+.nav-list a:hover, .nav-list a:active,
+.nav-link:hover, .nav-link.active {
+  transform: translateY(-3px);
+}
+
+.btn:hover, .btn:focus-visible,
+.social-link:hover, .social-link:focus-visible {
+  transform: translateY(var(--lift));
+  box-shadow: 0 6px 14px rgba(183, 156, 255, 0.25);
+}
+
+.btn {
+  display: inline-block;
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   5. HEADER E NAVIGAZIONE
+   ============================================================ */
+.header,
+.site-header {
+  position: relative;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+  z-index: 10;
+}
+
+/* Variante "sticky" della pagina archivio */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-block: 20px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+  min-height: 80px;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Logo / Brand --- */
+.logo {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.logo-placeholder {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+.logo-text { color: var(--color-text); }
+
+.main-header .logo {
+  color: var(--color-brand-gold);
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-brand);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+/* --- Navigazione --- */
+.nav,
+.site-nav {
+  margin-left: auto;
+}
+
+.nav .nav-list,
+.nav__list {
+  display: flex;
+  gap: 32px;
+  font-size: 0.9rem;
+}
+
+.nav .nav-list a,
+.nav__list a,
+.nav-link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  transition: color 0.2s;
+}
+
+.nav .nav-list a:hover,
+.nav .nav-list a[aria-current="page"],
+.nav__list a:hover,
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-accent);
+}
+
+.main-header .nav-link:hover,
+.main-header .nav-link.active {
+  color: var(--color-brand-gold);
+}
+
+/* --- Toggle hamburger (Style.css .menu-toggle-input) --- */
+.menu-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.menu-toggle { display: none; }
+
+/* --- Toggle hamburger (playcss .nav-check) --- */
+.nav-toggle {
+  display: grid;
+  gap: 5px;
+  width: 44px; height: 44px;
+  place-content: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--color-text);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.nav-check:checked + .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-check:checked + .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav-check:checked + .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-check:focus-visible + .nav-toggle { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* --- Menu a comparsa (playcss .menu) --- */
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%; left: 0; right: 0;
+  padding: 1rem var(--gutter) 1.5rem;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-line);
+}
+.nav-check:checked ~ .menu { display: block; }
+
+.menu .nav-list {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+.menu .nav-list a {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 1.1rem;
+  transition: color 0.2s;
+}
+.menu .nav-list a:hover,
+.menu .nav-list a[aria-current="page"] {
+  color: var(--color-accent);
+}
+.menu .nav-list a[aria-current="page"] { font-weight: 500; }
+
+/* --- Ricerca (playcss: dentro .menu) --- */
+.menu .search {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 1rem 0 1.25rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
+.menu .search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.menu .search input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+.menu .search input:focus { outline: none; }
+.menu .search:focus-within { outline: 2px solid var(--color-accent); }
+.menu .search button {
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* --- Ricerca (Style.css: nel header) --- */
+.header-inner > .search {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+}
+.header-inner > .search input {
+  width: 100%;
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  padding: 0.65rem 2.5rem 0.65rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.header-inner > .search input::placeholder { color: #8d86a6; }
+.header-inner > .search .search-btn {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  margin-top: -16px;
+  width: 32px; height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* --- Ricerca archivio (bottone standalone) --- */
+.header-container > .search-btn,
+.main-header .search-btn {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border-soft);
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+.header-container > .search-btn:hover,
+.main-header .search-btn:hover {
+  transform: translateY(-3px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.header-container > .search-btn:active,
+.main-header .search-btn:active {
+  transform: translateY(0);
+}
+
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero { padding-top: 8rem; }
+
+h1 {
+  font-family: var(--font-title);
+  font-size: clamp(3rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+
+
+
+
+
+.lead {
+  margin-top: 2rem;
+  font-size: clamp(1.1rem, 3.2vw, 1.65rem);
+  line-height: 1.5;
+}
+
+.hero-figure {
+  margin: 3rem auto 0;
+  max-width: 662px;
+}
+.hero-figure img { width: 100%; }
+
+/* Variante pagina gioco (Style.css) */
+.hero-subtitle {
+  margin-top: 2.5rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hero .media-hero {
+  margin-top: 4rem;
+  aspect-ratio: 16 / 7;
+}
+
+
+
+
+/* Variante banner home (attivata da .hero__title) */
+.hero:has(.hero__title) {
+  min-height: 380px;
+  padding-top: 0;
+  display: flex;
+  align-items: center;
+  background-color: #2a1a4a;
+background-image:
+    linear-gradient(90deg, rgba(42, 26, 74, .7) 0%, rgba(42, 26, 74, 0) 70%),
+    url("imheader.jpg");
+      background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+
+
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+
+
+
+.hero__title {
+  font-family: var(--font-pixel);   /* Press Start 2P, già definito nelle variabili */
+  font-size: clamp(1rem, 3vw, 1.75rem);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* Variante pagina archivio (archivvideogiochi.css) */
+.hero-section {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.hero-section .hero-title {
+  font-family: var(--font-main);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+.hero-section .hero-subtitle {
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--color-subtitle);
+  line-height: 1.6;
+}
+
+
+/* ============================================================
+   7. SEZIONI E TITOLI
+   ============================================================ */
+.section { padding: 56px 0 24px; }
+
+.section__title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  max-width: 800px;
+}
+
+.section__text {
+  margin-top: 16px;
+  max-width: 800px;
+  font-size: 0.95rem;
+}
+
+.more-link {
+  display: block;
+  width: fit-content;
+  margin: 24px 0 0 auto;
+  color: var(--color-accent);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.block { margin-top: var(--section-gap); }
+
+h2 {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.text {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.5;
+}
+h2 + .text { margin-top: 0.5rem; }
+
+
+/* ============================================================
+   8. GRIGLIE
+   ============================================================ */
+.grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+.grid > li { min-width: 0; }
+.grid--3 { grid-template-columns: 1fr; }
+.grid--tight { margin-top: 32px; }
+
+/* Griglia archivio videogiochi (3 → 2 → 1 colonne) */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+
+/* ============================================================
+   9. CARD GIOCHI (overlay)
+   ============================================================ */
+.card:has(.card__body) {
+  display: block;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.card__img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--color-placeholder-bg);
+  overflow: hidden;
+}
+.card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__body {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .8));
+  font-size: 0.75rem;
+}
+.card__tag {
+  font-size: 0.65rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+.card__title { font-size: 0.9rem; }
+.card__meta { font-size: 0.65rem; color: #b5afcc; }
+
+
+/* ============================================================
+   10. TILE, CONSOLE, FIERE
+   ============================================================ */
+.series { margin-top: 40px; }
+.series__name { font-size: 1.3rem; font-weight: 500; }
+.series__text { font-size: 0.85rem; color: var(--color-muted); }
+
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 17 / 4;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tile__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.console {
+  display: block;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.console__img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #14101f;
+}
+.console__body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  font-size: 0.8rem;
+  background: var(--color-surface);
+}
+.console__body span { font-size: 0.65rem; color: #b5afcc; }
+
+
+
+
+
+
+
+
+
+
+.fair {
+  display: grid;
+  grid-template-columns: 275px 1fr;   /* immagine | testo */
+  gap: 30px;
+  margin-top: 130px;
+  margin-inline: 190px;
+  align-items: center;
+  max-width: 1440px;
+}
+
+.fair__img {
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;          /* arrotonda anche l'immagine */
+}
+
+.fair__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;       /* mostra il logo intero */
+}
+
+.fair__title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+}
+
+.fair__content p { font-size: 0.9rem; }
+
+/* su schermi piccoli torna in colonna */
+@media (max-width: 600px) {
+  .fair {
+    grid-template-columns: 1fr;
+  }
+  .fair__img {
+    width: 200px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   11. BLOCCHI DI TESTO E SPLIT (playcss)
+   ============================================================ */
+.split {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+.split-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.split-text p + p,
+.split-text ul + p { margin-top: 1rem; }
+.split-text strong { font-weight: 700; }
+.split-text ul { margin-top: 0.25rem; padding-left: 0.25rem; }
+.split-text li { position: relative; padding-left: 1.25rem; }
+.split-text li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem; top: 0.7em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.split-figure { max-width: 266px; }
+.split-figure img { width: 100%; }
+
+
+/* ============================================================
+   12. CONTINUA A ESPLORARE (playcss)
+   ============================================================ */
+.explore {
+  margin-top: var(--section-gap);
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-line);
+}
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--color-accent-strong);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.explore h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+
+.cards {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card:has(.card-link) {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem 1rem 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  transition: transform 0.2s, background 0.2s;
+}
+.card:has(.card-link):hover {
+  transform: translateY(-3px);
+  background: #1a1336;
+}
+.card:has(.card-link) img {
+  flex: none;
+  width: 36%;
+  max-width: 152px;
+  border-radius: 2px;
+}
+
+.card-meta {
+  color: var(--color-accent);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.card:has(.card-link) h3 {
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.card-text {
+  margin-top: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.card-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.card-link:hover { text-decoration: underline; }
+
+.all-link {
+  margin-top: 2rem;
+  text-align: right;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.all-link a:hover { text-decoration: underline; }
+
+
+/* ============================================================
+   13. ARTICOLO (pagina gioco)
+   ============================================================ */
+.article { margin-top: 3.5rem; }
+.article p { font-size: 1.2rem; max-width: none; }
+.article > * + * { margin-top: 2rem; }
+
+.section-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  padding-left: 0.75rem;
+  border-left: 5px solid #8a8a99;
+}
+
+.media {
+  margin: 0;
+  border: 3px solid var(--color-frame);
+  overflow: hidden;
+}
+.media .img-placeholder { display: block; }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+
+.media-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.media-row .media { aspect-ratio: 4 / 3; }
+
+
+/* ============================================================
+   14. SCHEDE "ALTRI GIOCHI"
+   Due varianti distinte, differenziate dal contenitore:
+   - .game-list .game-card  → lista orizzontale (pagina gioco)
+   - .game-grid .game-card  → card quadrata bianca (archivio)
+   ============================================================ */
+
+/* --- Variante lista orizzontale --- */
+.game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.game-list .game-card {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-card);
+  border-radius: var(--radius);
+}
+.game-list .game-card .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding-left: 0;
+}
+
+.game-cover {
+  width: 80px; height: 80px;
+  justify-self: center;
+  overflow: hidden;
+}
+.game-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.game-tag {
+  font-size: 0.65rem;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+.game-title {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.game-meta {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.game-desc {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+}
+
+/* --- Variante archivio: card quadrata bianca --- */
+.game-grid .game-card {
+  background-color: var(--color-card-light);
+  border-radius: var(--radius-lg);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.game-grid .game-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+.game-grid .game-card .game-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* ============================================================
+   15. FOOTER
+   ============================================================ */
+
+/* --- Footer semplice (home) --- */
+.footer {
+  margin-top: 64px;
+  padding: 32px 0;
+  border-top: 1px solid var(--color-border);
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+}
+.footer__list {
+  display: flex;
+  gap: 24px;
+  font-size: 0.85rem;
+}
+
+/* --- Footer esteso (playcss + Style.css + archivio) --- */
+.site-footer {
+  margin-top: 4rem;
+  padding: 3.5rem 0 3rem;
+  background: var(--color-bg-footer);
+}
+
+.footer-inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.footer-inner:has(.footer-nav) .footer-brand > p:not(.footer-logo) {
+  max-width: 340px;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.footer-logo {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--color-text);
+  transition: transform 0.2s;
+}
+.social a:hover { transform: translateY(-3px); }
+
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.footer-nav ul {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.footer-nav a {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.footer-nav a:hover { color: var(--color-accent); }
+
+/* Footer con colonne (Style.css) */
+.footer-inner:has(.footer-col) {
+  grid-template-columns: 1fr 1fr;
+}
+.footer-inner:has(.footer-col) .footer-brand {
+  grid-column: 1 / -1;
+}
+.footer-inner:has(.footer-col) .footer-col:last-child {
+  grid-column: 1 / -1;
+}
+
+.footer-tagline {
+  margin-top: 1.5rem;
+  max-width: 34ch;
+  font-size: 0.95rem;
+}
+
+.social-list {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+}
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.footer-heading {
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-footer-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.footer-col a { font-size: 0.9rem; }
+.footer-col a:hover { color: var(--color-accent); }
+
+/* --- Variante footer archivio (archivvideogiochi.css) --- */
+.main-footer {
+  background: var(--color-bg-footer);
+  padding-block: 60px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-brand {
+  flex: 1;
+  min-width: 300px;
+}
+
+.footer-desc {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 30px;
+  max-width: 400px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+.social-icons .social-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s, background-color 0.3s;
+}
+.social-icons .social-link:hover {
+  transform: translateY(-3px);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.footer-links-wrapper {
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.main-footer .footer-heading {
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.footer-list a {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  transition: color 0.3s;
+}
+.footer-list a:hover { color: var(--color-text); }
+
+/* --- Variante footer "pannello chiaro" (archivi.html / archivio-console.html) --- */
+.site-footer--panel {
+  background: #181a29;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  padding-block: 3.5rem 4.5rem;
+}
+.site-footer--panel .footer-heading { color: #a83bd1; }
+.site-footer--panel .social-link {
+  width: 40px;
+  height: 40px;
+}
+.site-footer--panel .social-link svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ============================================================
+   16. VARIANTI BARRA DI RICERCA (pagine archivio)
+   ============================================================ */
+
+/* Archivio giochi: riquadro blu scuro, testo bianco */
+.search-archivio input {
+  background: #10124a;
+  border-color: transparent;
+  color: var(--color-text);
+}
+.search-archivio input::placeholder { color: rgba(255, 255, 255, 0.85); }
+.search-archivio .search-btn { color: var(--color-text); }
+
+/* Archivio console: riquadro scuro, accento lilla */
+.search-dark input {
+  background: #151726;
+  border-color: transparent;
+  color: var(--color-text);
+}
+.search-dark input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.search-dark .search-btn { color: var(--color-accent); }
+
+
+/* ============================================================
+   17. PAGINA ARCHIVIO GIOCHI (archivi.html)
+   ============================================================ */
+
+/* Titolo e sottotitolo centrati (condivisi con pagina archivio console) */
+.archive-intro {
+  padding-top: 4rem;
+  text-align: center;
+}
+.archive-intro h1 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.archive-intro p {
+  max-width: 64rem;
+  margin: 2rem auto 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Griglia 3 × 3 dei giochi */
+.archive-grid-section { margin-top: 4rem; }
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+/* Quadrato bianco con immagine centrata */
+.archive-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 0.5rem;
+  background: #f8f3ff;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #000, 0 8px 18px rgba(0, 0, 0, 0.5);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.archive-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.archive-card:hover,
+.archive-card:focus-visible,
+.archive-card:active {
+  transform: translateY(var(--lift));
+  box-shadow: 0 0 0 3px #000, 0 12px 22px rgba(183, 156, 255, 0.3);
+}
+
+
+/* ============================================================
+   18. PAGINA ARCHIVIO CONSOLE (archivio-console.html)
+   ============================================================ */
+
+/* Sottotitolo in grassetto in questa pagina */
+.page-console .archive-intro p {
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+}
+
+/* Blocco di una famiglia di console (PlayStation, Nintendo, Sega) */
+.console-group {
+  margin-top: 7rem;
+}
+.console-group h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Elenco su 2 colonne: prima la colonna sinistra, poi la destra */
+.console-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+  row-gap: 1.5rem;
+  max-width: 1000px;
+  margin: 3.5rem auto 0;
+  padding-left: 1rem;
+  list-style: disc;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  line-height: 1.3;
+}
+.console-list li { padding-left: 0.4rem; }
+.console-list li::marker { font-size: 0.8em; }
+
+.console-link {
+  display: inline-block;
+  transition: transform var(--transition), color var(--transition);
+}
+.console-link:hover,
+.console-link:focus-visible,
+.console-link:active {
+  color: var(--color-accent);
+  transform: translateY(var(--lift));
+}
+
+
+/* ============================================================
+   19. PAGINA "FIERE ED EVENTI" (fiere.css)
+   ============================================================ */
+
+.page-hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-top: 3rem;
+}
+.page-hero h1 {
+  font-size: clamp(2.25rem, 9vw, 3.4rem);
+  text-wrap: balance;
+}
+.page-hero-intro {
+  max-width: 22rem;
+  margin-top: 2rem;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  line-height: 1.5;
+}
+.map { max-width: 420px; justify-self: center; }
+.map img { width: 100%; }
+.map figcaption {
+  margin-top: 1.25rem;
+  text-align: right;
+  font-size: 1rem;
+}
+
+.explore-areas { margin-top: 3.5rem; }
+.explore-areas h2 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+.areas-intro {
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.areas { margin-top: 3rem; }
+.area {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+.area:first-child { padding-top: 0; border-top: 0; }
+.area h3 { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.area-text { max-width: 15rem; margin-top: 0.75rem; font-size: 1rem; line-height: 1.5; }
+
+.events { display: grid; gap: 1.5rem; }
+.event {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-event);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.event:hover { background: var(--color-event-hover); }
+.event:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.event-place {
+  color: var(--color-accent);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.event h4 { margin: 0.35rem 0 0; font-size: 1.2rem; font-weight: 500; line-height: 1.3; }
+.event-address { margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.45; }
+.event-site {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+}
+.event-site:focus-visible { outline: none; }
+.event-site::after { content: ""; position: absolute; inset: 0; }
+.event:hover .event-site { text-decoration: underline; }
+
+.event-arrow {
+  flex: none;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+.event:hover .event-arrow { transform: translateX(4px); }
+
+main:has(.page-hero) { padding-bottom: 3rem; }
+
+
+/* ============================================================
+   20. RESPONSIVE
+   ============================================================ */
+
+/* --- Tablet (>= 768px) --- */
+@media (min-width: 768px) {
+  :root { --gutter: 2rem; --section-gap: 4rem; }
+
+  /* Header playcss: menu orizzontale */
+  .nav-toggle, .nav-check { display: none; }
+  .menu,
+  .nav-check:checked ~ .menu {
+    position: static;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .menu .nav-list {
+    display: flex;
+    gap: 2.5rem;
+    margin: 0 0 0 3rem;
+  }
+  .menu .nav-list a { padding: 0; font-size: 1rem; }
+  .menu .search { width: 240px; height: 52px; }
+
+  .hero { padding-top: 5rem; }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) 266px;
+    gap: 3rem;
+    align-items: center;
+  }
+  .split-text { font-size: 1rem; }
+
+  .cards { grid-template-columns: 1fr 1fr; }
+  .card:has(.card-link) { flex-direction: row; }
+
+  .footer-inner:has(.footer-nav) {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+  .footer-nav {
+    grid-template-columns: repeat(3, auto);
+    justify-content: end;
+    gap: 2.5rem;
+  }
+
+  .grid--3 { grid-template-columns: repeat(2, 1fr); }
+  .fair { grid-template-columns: 180px 1fr; }
+  .fair__img { max-width: none; }
+  .media-row { grid-template-columns: 1fr 1fr; gap: var(--gap); }
+
+  .game-list .game-card {
+    grid-template-columns: 110px 1fr auto;
+    padding: 1.25rem 1.5rem;
+  }
+  .game-list .game-card .btn {
+    grid-column: auto;
+    justify-self: auto;
+    padding-left: 1rem;
+  }
+  .game-cover { width: 100px; height: 100px; }
+
+  .game-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .footer-inner:has(.footer-col) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-inner:has(.footer-col) .footer-col:last-child {
+    grid-column: auto;
+  }
+
+  /* --- Pagina Fiere --- */
+  .page-hero { grid-template-columns: 1fr 1fr; padding-top: 4.5rem; }
+  .map { justify-self: end; }
+  .explore-areas { margin-top: 4rem; }
+  .area {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    padding-block: 2.5rem;
+  }
+  .events { gap: 2rem; }
+}
+
+/* --- Desktop (>= 1100px) --- */
+@media (min-width: 1100px) {
+  .menu .nav-list { gap: 3rem; margin-left: 5rem; }
+  .menu .search { width: 270px; }
+  .footer-nav { gap: 4rem; }
+
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .fair { grid-template-columns: 220px 1fr; }
+
+  .game-list .game-card {
+    grid-template-columns: 150px 1fr auto;
+    padding: 1.25rem 2rem;
+  }
+  .game-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .footer-inner:has(.footer-col) {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+  .footer-inner:has(.footer-col) .footer-brand {
+    grid-column: auto;
+  }
+}
+
+/* --- Tablet archivio (<= 1024px) --- */
+@media (max-width: 1024px) {
+  .archive-grid { gap: 1.5rem; }
+  .console-group { margin-top: 5rem; }
+}
+
+/* --- Tablet archivio (<= 992px): header wrap, griglia 2 col --- */
+@media (max-width: 992px) {
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .footer-links-wrapper { gap: 40px; }
+}
+
+/* --- Mobile archivio (<= 768px) --- */
+@media (max-width: 768px) {
+  .main-header .nav-list { display: none; }
+
+  .footer-container { flex-direction: column; }
+  .footer-links-wrapper {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .game-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Mobile stretto (<= 640px) --- */
+@media (max-width: 640px) {
+  :root { --gutter: 1rem; }
+
+  /* Hamburger Style.css (.menu-toggle-input) */
+  .header-inner:has(.menu-toggle-input) {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-inner:has(.menu-toggle-input) .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    cursor: pointer;
+  }
+  .menu-toggle-bar,
+  .menu-toggle-bar::before,
+  .menu-toggle-bar::after {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+  }
+  .menu-toggle-bar { position: relative; }
+  .menu-toggle-bar::before,
+  .menu-toggle-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .menu-toggle-bar::before { top: -7px; }
+  .menu-toggle-bar::after  { top: 7px; }
+
+  .header-inner:has(.menu-toggle-input) .nav,
+  .header-inner:has(.menu-toggle-input) .site-nav,
+  .header-inner:has(.menu-toggle-input) .search {
+    display: none;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+  .menu-toggle-input:checked ~ .nav,
+  .menu-toggle-input:checked ~ .site-nav,
+  .menu-toggle-input:checked ~ .search {
+    display: block;
+  }
+  .menu-toggle-input:focus-visible + .menu-toggle {
+    outline: 2px solid var(--color-accent);
+  }
+
+  .header-inner:has(.menu-toggle-input) .nav-list,
+  .header-inner:has(.menu-toggle-input) .nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+  .header-inner:has(.menu-toggle-input) .nav-list a,
+  .header-inner:has(.menu-toggle-input) .nav__list a {
+    display: block;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  /* Header senza hamburger (playcss) */
+  .header-inner:not(:has(.menu-toggle-input)) .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+  .header-inner:not(:has(.menu-toggle-input)) .nav-list {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-inner:not(:has(.menu-toggle-input)) .search {
+    margin-left: auto;
+    max-width: 140px;
+  }
+
+  /* Contenuti Style.css */
+  .hero:has(.hero__title) { min-height: 280px; }
+  .hero-subtitle { margin-top: 1.5rem; }
+  .hero .media-hero { margin-top: 2rem; aspect-ratio: 16 / 10; }
+
+  .fair { grid-template-columns: 1fr; }
+  .fair__img { max-width: 200px; }
+
+  .site-footer { margin-top: 4rem; }
+  .footer-inner:has(.footer-col) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-inner:has(.footer-col) .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Archivio giochi */
+  .archive-intro { padding-top: 2.5rem; }
+  .archive-grid-section { margin-top: 2.5rem; }
+  .archive-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* Archivio console */
+  .console-group { margin-top: 4rem; }
+  .console-list {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+    row-gap: 1.1rem;
+  }
+
+  /* Pagina gioco: immagini affiancate → una sotto l'altra */
+  .media-row { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+@media (max-width: 380px) {
+  .archive-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   21. PREFERENZE UTENTE — RIDUZIONE ANIMAZIONI
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .card, .tile, .console, .more-link, .logo,
+  .nav__list a, .nav-list a, .nav-link,
+  .btn, .search-btn, .social-link,
+  .archive-card, .console-link {
+    transition: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Spazio tra titolo, testo e immagine */
+.hero-text {
+  margin-top: 2rem;          /* distanza dal titolo "Lucca Comics" */
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.media--hero {
+  margin-top: 3rem;          /* <-- distanza testo / immagine: cambia questo valore */
+  aspect-ratio: 16 / 5;      /* più basso = immagine più "schiacciata" */
+}
+
+
+
+
+
+/* Sezione "La fiera in breve" */
+.quick-info {
+  margin-top: 3rem;
+}
+
+/* Contenitore: 1 colonna su telefono, 3 colonne da tablet in su */
+.quick-info-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .quick-info-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Ogni colonna: la barra sopra */
+.quick-info-list li {
+  border-top: 1px solid #5a5570;   /* <-- la "barra": colore e spessore */
+  padding-top: 1rem;
+}
+
+/* "DOVE" / "QUANDO" / "PER CHI" */
+.quick-info-label {
+  font-family: var(--font-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* "Lucca, Toscana" ecc. */
+.quick-info-title {
+  margin-top: 1rem;
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+
+
+
+/* Descrizione piccola */
+.quick-info-text {
+  margin-top: 0.85rem;
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.article-block {
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}

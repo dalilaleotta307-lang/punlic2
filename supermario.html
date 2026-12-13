@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <link rel="stylesheet"href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Super Mario 64: la svolta tridimensionale del platform | Coinup</title>
+  <meta name="description" content="Super Mario 64 è considerato da fan e critici uno dei migliori videogiochi di tutti i tempi nonché uno dei più rivoluzionari del suo genere.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alkalami&family=DM+Serif+Display:ital@0;1&family=Georama:ital,wght@0,100..900;1,100..900&family=Kameron:wght@400..700&display=swap"
+
+<body>
+
+  <!-- ==========================================================
+       1. HEADER: logo + menu di navigazione + barra di ricerca
+       Per cambiare le voci del menu modifica i <li> dentro <nav>.
+       La voce della pagina attuale ha aria-current="page"
+       (è quella evidenziata in lilla).
+       ========================================================== -->
+  <header class="site-header">
+    <div class="container container--wide header-inner">
+      <a class="brand" href="#" aria-label="Coinup, vai alla home">
+        <img src="pac.png" alt="" width="40" height="40">
+        <span>Coinup</span>
+      </a>
+
+      <!-- Menu hamburger solo CSS: la checkbox nascosta apre/chiude il menu su mobile -->
+      <input class="nav-check visually-hidden" type="checkbox" id="nav-check" aria-label="Apri o chiudi il menu" aria-controls="menu">
+      <label class="nav-toggle" for="nav-check" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <div class="menu" id="menu">
+        <nav aria-label="Principale">
+          <ul class="nav-list"><li><a href="index.html">Home</a></li>
+            <li><a href="archivihtml.html">Giochi</a></li>
+            <li><a href="#">Console</a></li>
+            <li><a href="fiere.html" aria-current="page">Fiere</a></li>
+          </ul>
+        </nav>
+
+        <form class="search" action="#" role="search">
+          <label class="visually-hidden" for="q">Cerca su Coinup</label>
+          <input id="q" type="search" placeholder="Cerca su COINUP...">
+          <button type="submit" aria-label="Cerca">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M10 14l-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ==========================================================
+       CONTENUTO PRINCIPALE DELLA PAGINA
+       ========================================================== -->
+  <main>
+
+    <!-- ========================================================
+         2. HERO / SLIDER: titolo (H1), sottotitolo e immagine
+         L'immagine occupa tutta la larghezza del contenuto.
+         ======================================================== -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <h1 id="hero-title">Super Mario 64: la svolta tridimensionale del platform e del gaming tutto</h1>
+      <p class="hero-subtitle">Super Mario 64 è considerato da fan e critici uno dei migliori videogiochi di tutti i tempi nonché uno dei più rivoluzionari del suo genere.</p>
+
+      <!-- IMMAGINE HERO
+           Quando hai l'immagine, elimina il <div class="img-placeholder"> e inserisci:
+           <img src="img/mario64-hero.jpg" alt="Descrizione dell'immagine"> -->
+      <figure class="media media-hero">
+      <img src="supe64.jpg" alt="Super Mario 64 - Immagine principale">
+      </figure>
+    </section>
+
+
+    <!-- ========================================================
+         3. ARTICOLO: obiettivo del gioco + struttura del castello
+         ======================================================== -->
+    <article class="article container">
+
+      <!-- Primo paragrafo (sotto l'immagine hero) -->
+      <p>Lo scopo principale è recuperare almeno 70 Stelle, su 120 totali, e salvare la principessa Peach da Bowser, che l'ha imprigionata nel castello. Tuttavia, anche dopo aver raggiunto questo obiettivo, il gioco non si concluderà e verrà data a Mario la possibilità di catturare le restanti Stelle disseminate nei vari mondi: dopo averle ottenute tutte, si aprirà un cannone in giardino tramite il quale Mario potrà salire sul tetto della reggia, incontrare Yoshi e ricevere la quantità di vite necessaria per arrivare a 100.</p>
+
+
+
+
+
+      <!-- DUE IMMAGINI AFFIANCATE (su smartphone vanno una sotto l'altra)
+           Sostituisci ogni .img-placeholder con un <img src="..." alt="..."> -->
+      <div class="media-row">
+        <figure class="media">
+          <img src="mario64z.jpg" alt="super mario" -introduzione>
+        </figure>
+        <figure class="media">
+          <img src="pinguinomario.webp"  lt="super mario" -introduzione>
+        </figure>
+      </div>
+
+      <!-- Continuo della descrizione -->
+      <p>Ad ogni accesso al gioco Mario appare nel giardino del castello e il giocatore può dirigerlo in un qualsiasi quadro a scelta (inizialmente alcune aree saranno interdette). Il castello si divide in giardino esterno, ingresso, giardino interno, piano interrato, primo piano, secondo piano e terzo piano. Ogni quadro/mondo offre sette missioni da portare a termine, tra le più svariate (sconfiggere un nemico, raggiungere un'area, fare a gara di corsa/scivolata con personaggi, raccogliere 100 monete...).</p>
+    </article>
+
+
+    <!-- ========================================================
+         4. SEZIONE "360 gradi di rivoluzione 3D"
+         Titolo H2 con barra verticale a sinistra (stile definito nel CSS: .section-title)
+         ======================================================== -->
+    <section class="article container" aria-labelledby="titolo-3d">
+      <h2 id="titolo-3d" class="section-title">360 gradi di rivoluzione 3D</h2>
+
+      <p>Mario ha a disposizione un'enorme quantità di movimenti: può camminare, correre, saltare (salto semplice, doppio, triplo, in lungo, sui muri), strisciare, nuotare, scivolare, arrampicarsi, fare capriole all'indietro e laterali, colpire un avversario con pugni, calci, saltandoci sopra (salto semplice o in gravità), interagire con personaggi, farsi sparare dai cannoni, prendere oggetti, tutto usando combinazioni diverse di joystick e pulsanti. Il personaggio può indossare dei cappelli speciali che cadono da blocchi specifici una volta colpiti: il Wing Cap, il Metal Cap e il Vanish Cap che permettono, rispettivamente, di volare, essere di metallo (invincibile e pesantissimo) ed essere invisibile per qualche secondo.</p>
+
+
+
+
+
+
+
+      <!-- DUE IMMAGINI AFFIANCATE (da aggiungere) -->
+      <div class="media-row">
+        <figure class="media">
+         <img src="Istruzioni Mario.jpg" alt="Super Mario 64"- istrizioni di gioco" >
+        </figure>
+        <figure class="media">
+         <img src="sup64intro.jpg" alt="Super Mario 64"- introduzione" >
+        </figure>
+      </div>
+
+      <p>Lo sviluppo del gioco iniziò con la creazione dei personaggi e della visuale di gioco. Shigeru Miyamoto e gli altri designer erano inizialmente incerti su quale direzione avrebbe preso il gioco e passarono dei mesi a selezionare una visuale e un layout appropriato. Inizialmente i programmatori volevano creare un gioco di tipo isometrico in cui il giocatore veniva costretto a seguire un determinato percorso ma poi si decise di dar più libertà di movimento al giocatore e l'idea venne accantonata. Comunque anche se nella maggioranza dei livelli del gioco il giocatore si può muovere liberamente, in alcune parti, specialmente nei tre livelli di Bowser, è costretto a seguire un determinato percorso e quindi questi livelli sono di tipo isometrico. Uno dei programmatori del gioco, Giles Goddard, spiegò che i livelli di Bowser erano lineari e isometrici per costringere il giocatore ad andare nella tana di Bowser invece di incoraggiare l'esplorazione. I programmatori del gioco diedero alta priorità ai movimenti di Mario e prima di creare i livelli testavano e raffinavano le animazioni di Mario. Il primo scenario usato nei test per provare i controlli coinvolgeva Mario e il coniglio dorato, MIPS.</p>
+    </section>
+
+
+
+
+
+    
+
+    <!-- ========================================================
+         5. ALTRI GIOCHI DI SUPER MARIO
+         Tre schede in colonna. Per aggiungerne una, copia un intero <li>.
+         Ogni scheda: immagine (da aggiungere) + testi + pulsante "Scopri il gioco".
+         ======================================================== -->
+    <section class="article container" aria-labelledby="titolo-altri-giochi">
+      <h2 id="titolo-altri-giochi" class="section-title">Altri giochi di Super Mario</h2>
+
+      <ul class="game-list">
+
+        <!-- Scheda 1 -->
+        <li class="game-card">
+          <!-- Copertina: sostituisci il placeholder con <img src="..." alt="Copertina di Super Mario Bros"> -->
+          <img src="superbros.jpg" alt="Copertina di Super Mario Bros" class="game-cover">
+          <div class="game-info">
+            <p class="game-tag">Gioco · Platform</p>
+            <h3 class="game-title">Super Mario Bros</h3>
+            <p class="game-meta">Nintendo Entertainment System (NES) &nbsp;/&nbsp; 1985</p>
+            <p class="game-desc">Il classico da cui ripartire, un mondo dopo l'altro.</p>
+          </div>
+          <a href="superbros.jpg" class="btn">Scopri il gioco <span aria-hidden="true">→</span></a>
+        </li>
+
+        <!-- Scheda 2 -->
+        <li class="game-card">
+          <img src="supermario3.jpg" alt="Copertina di Super Mario Bros" class="game-cover">
+          <div class="game-info">
+            <p class="game-tag">Gioco · Platform</p>
+            <h3 class="game-title">Super Mario Bros 3</h3>
+            <p class="game-meta">Nintendo Entertainment System (NES) &nbsp;/&nbsp; 1989</p>
+            <p class="game-desc">Nuovi mondi e trasformazioni: riscopri l'avventura.</p>
+          </div>
+          <a href="supermario3.jpg" class="btn">Scopri il gioco <span aria-hidden="true">→</span></a>
+        </li>
+
+        <!-- Scheda 3 -->
+        <li class="game-card">
+            <img src="supermariosunshine.jpg" alt="Copertina di Super Mario Bros" class="game-cover">
+          <div class="game-info">
+            <p class="game-tag">Gioco · Platform</p>
+            <h3 class="game-title">Super Mario Sunshine</h3>
+            <p class="game-meta">Nintendo Gamecube &nbsp;/&nbsp; 2002</p>
+            <p class="game-desc">Mario in spiaggia, getti d'acqua e l'isola Delfino.</p>
+          </div>
+          <a href="supermariosunshine.jpg" class="btn">Scopri il gioco <span aria-hidden="true">→</span></a>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+
+
+
+
+
+
+
+
+  <!-- ==========================================================
+       6. FOOTER: brand + social + 3 colonne di link
+       ========================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <!-- Colonna brand: nome, slogan e social -->
+      <div class="footer-brand">
+        <p class="footer-logo">Coin Up</p>
+        <p class="footer-tagline">Il tuo punto di riferimento per scoprire la storia, i giochi e le console che hanno fatto la storia dei videogiochi</p>
+
+        <!-- SOCIAL: sostituisci ogni .social-icon con la tua icona SVG/immagine
+             (nel design: Facebook, Instagram, un quarto social, X) -->
+        <ul class="social-list">
+          <li><a href="icona1.jpg" class="social-link" aria-label="Facebook"><span class="social-icon">f</span></a></li>
+          <li><a href="#" class="social-link" aria-label="Instagram"><span class="social-icon">ig</span></a></li>
+          <li><a href="#" class="social-link" aria-label="Social (da definire)"><span class="social-icon">●</span></a></li>
+          <li><a href="#" class="social-link" aria-label="X"><span class="social-icon">X</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne di link -->
+      <nav class="footer-col" aria-labelledby="footer-esplora">
+        <h2 id="footer-esplora" class="footer-heading">Esplora</h2>
+        <ul>
+          <li><a href="giochi.html">Giochi</a></li>
+          <li><a href="console.html">Console</a></li>
+          <li><a href="fiere-eventi.html">Fiere ed eventi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-coinup">
+        <h2 id="footer-coinup" class="footer-heading">Coinup</h2>
+        <ul>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="contatti.html">Contatti</a></li>
+          <li><a href="collabora.html">Collabora con noi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legale">
+        <h2 id="footer-legale" class="footer-heading">Legale</h2>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          <li><a href="termini-di-utilizzo.html">Termini di utilizzo</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+
+</body>
+</html>

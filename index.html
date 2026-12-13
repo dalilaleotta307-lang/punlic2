@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <link rel="stylesheet" href="Style.css"
+  <meta charset="UTF-8">
+  <!-- Necessario per il responsive su telefono e iPad -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coinup – Retro Gaming</title>
+
+
+
+   <!--FONT
+  <!-- Font: Rubik (titoli), Inter (testi), Press Start 2P (testo pixel art dello slider) -->
+ <link href="https://fonts.googleapis.com/css2?family=Alkalami&family=DM+Serif+Display:ital@0;1&family=Georama:ital,wght@0,100..900;1,100..900&family=Kameron:wght@400..700&family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+
+
+  <header class="site-header">
+    <div class="container container--wide header-inner">
+      <a class="brand" href="#" aria-label="Coinup, vai alla home">
+        <img src="pac.png" alt="" width="40" height="40">
+        <span>Coinup</span>
+      </a>
+
+      <!-- Menu hamburger solo CSS: la checkbox nascosta apre/chiude il menu su mobile -->
+      <input class="nav-check visually-hidden" type="checkbox" id="nav-check" aria-label="Apri o chiudi il menu" aria-controls="menu">
+      <label class="nav-toggle" for="nav-check" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <div class="menu" id="menu">
+        <nav aria-label="Principale">
+          <ul class="nav-list">
+            <ul class="nav-list"><li><a href="index.html">Home</a></li>
+            <li><a href="archivihtml.html">Giochi</a></li>
+            <li><a href="archivio-console.html">Console</a></li>
+            <li><a href="fiere.html" aria-current="page">Fiere</a></li>
+          </ul>
+        </nav>
+
+        <form class="search" action="#" role="search">
+          <label class="visually-hidden" for="q">Cerca su Coinup</label>
+          <input id="q" type="search" placeholder="Cerca su COINUP...">
+          <button type="submit" aria-label="Cerca">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M10 14l-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+
+
+    <!-- ============ SLIDER (hero a tutta larghezza) ============
+         IMMAGINE: in style.css, classe .hero, cambia url() dello sfondo -->
+    <section class="hero" aria-label="In evidenza">
+      <div class="container">
+        <h1 class="hero__title">Ritrova i grandi classici!</h1>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- ============ SEZIONE 1: CLASSICI (3 serie x 3 giochi) ============ -->
+    <section class="section" aria-labelledby="titolo-classici">
+      <div class="container">
+        <h2 id="titolo-classici" class="section__title">I classici che hanno fatto innamorare tutti di questo mondo:</h2>
+
+
+
+        <!-- SERIE: Super Mario. Per le altre serie copia questo blocco <div class="series"> -->
+        <div class="series">
+          <h3 class="series__name">Super Mario</h3>
+          <p class="series__text">Una selezione di classici da scoprire, ricordare e raccontare.</p>
+          <ul class="grid grid--3">
+
+            <!-- CARD GIOCO: l'immagine va nel <div class="card__img"> (vedi CSS) -->
+            <li><a href="#" class="card">
+              <span class="card__img" > <img src="mariobros.jpg" alt="Super Mario Bros"</span>
+              <span class="card__body">
+                <span class="card__tag">Piattaforma</span>
+                <strong class="card__title">Super Mario Bros</strong>
+                <span class="card__meta">Nintendo Entertainment System · 1985</span>
+              </span>
+            </a></li>
+              
+          
+            <li><a href="archivihtml.html" class="card">
+              <span class="card__img"> <img src="supermar3.jpg" alt="Super Mario Bros"</span>
+              <span class="card__body">
+                <span class="card__tag">Piattaforma</span>
+                <strong class="card__title">Super Mario Bros 3</strong>
+                <span class="card__meta">Nintendo Entertainment System · 1988</span>
+              </span>
+            </a></li>
+
+            <li><a href="supermario.html" class="card">
+              <span class="card__img">   <img src="supe64.jpg" alt="Super Mario Bros"</span>                         </span>
+              <span class="card__body">
+                <span class="card__tag">Piattaforma</span>
+                <strong class="card__title">Super Mario 64</strong>
+                <span class="card__meta">Nintendo 64 · 1996</span>
+              </span>
+            </a></li>
+          </ul>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- SERIE: Zelda -->
+        <div class="series">
+          <h3 class="series__name">The Legend Of Zelda</h3>
+          <p class="series__text">Una selezione di classici da scoprire, ricordare e raccontare.</p>
+          <ul class="grid grid--3">
+            <li><a href="#" class="card">
+              <span class="card__img"> <img src="ZELDA 1.png" alt="Super Mario Bros"</span></span>
+              <span class="card__body">
+                <span class="card__tag">Avventura</span>
+                <strong class="card__title">The Legend Of Zelda</strong>
+                <span class="card__meta">Nintendo Entertainment System · 1986</span>
+              </span>
+            </a></li>
+            <li><a href="#" class="card">
+              <span class="card__img"> <img src="zeldaocarina.jpg" alt="Super Mario Bros"</span>       </span>
+              <span class="card__body">
+                <span class="card__tag">Avventura</span>
+                <strong class="card__title">The Legend Of Zelda: Ocarina of Time</strong>
+                <span class="card__meta">Nintendo 64 · 1998</span>
+              </span>
+            </a></li>
+            <li><a href="#" class="card">
+              <span class="card__img">    <img src="zeldamask.jpg" alt="Super Mario Bros"</span>                      </span>
+              <span class="card__body">
+                <span class="card__tag">Avventura</span>
+                <strong class="card__title">The Legend Of Zelda: Majora's Mask</strong>
+                <span class="card__meta">Nintendo 64 · 2000</span>
+              </span>
+            </a></li>
+          </ul>
+        </div>
+
+        <!-- SERIE: Pokémon -->
+        <div class="series">
+          <h3 class="series__name">Pokémon</h3>
+          <p class="series__text">Una selezione di classici da scoprire, ricordare e raccontare.</p>
+          <ul class="grid grid--3">
+            <li><a href="#" class="card">
+              <span class="card__img"><img src="pokross.jpg" alt="Pokémon Rosso"</span>
+              <span class="card__body">
+                <span class="card__tag">GDR</span>
+                <strong class="card__title">Pokémon Rosso</strong>
+                <span class="card__meta">Game Boy · 1996</span>
+              </span>
+
+            </a></li>
+            <li><a href="#" class="card">
+              <span class="card__img"><img src="pokoro.jpg" alt="Pokémon Oro"</span>
+              <span class="card__body">
+                <span class="card__tag">GDR</span>
+                <strong class="card__title">Pokémon Oro</strong>
+                <span class="card__meta">Game Boy Color · 1999</span>
+              </span>
+        
+            </a></li>
+
+            <li><a href="#" class="card">
+              <span class="card__img"> <img src="pokesme.png" alt="Pokémon Smeraldo"</span>
+              <span class="card__body">
+                <span class="card__tag">GDR</span>
+                <strong class="card__title">Pokémon Smeraldo</strong>
+                <span class="card__meta">Game Boy Advance · 2004</span>
+              </span>
+            </a></li>
+          </ul>
+        </div>
+
+        <!-- LINK in basso a destra -->
+        <a href="archivihtml.html" class="more-link">Tutti i giochi ↗</a>
+      </div>
+    </section>
+
+    <!-- ============ SEZIONE 2: SERIE MINORI ============ -->
+    <section class="section" aria-labelledby="titolo-serie">
+      <div class="container">
+        <h2 id="titolo-serie" class="section__title">Scopri le serie che hanno fatto la storia del gaming!</h2>
+        <p class="section__text">Un esempio delle serie di video giochi più amati e che hanno fatto la storia del gaming mondiale</p>
+
+
+
+
+
+        <!-- 6 bottoni semplici (3 colonne x 2 righe). Cambia il testo o aggiungi l'immagine in .tile -->
+        <ul class="grid grid--3 grid--tight">
+          <li><a href="#" class="tile">
+            
+           <img class="title__imag" src="SONIC1.png" alt="Pokémon" 
+          <span class="title__label" >Sonic the hedgehog</span></a></li>
+
+
+
+          <li><a href="#" class="tile">
+          <img class="title__imag" src="PAC-MAN.png" alt="Pokémon" 
+          <span class="title__label" ></span></a></li>
+          </a></li>
+
+
+          <li><a href="#" class="tile">
+          <img class="title__imag" src="STREET.png" alt="Pokémon" 
+          <span class="title__label" >
+          </a></li>
+
+          <li><a href="#" class="tile">
+        <img class="title__imag" src="Doom.png" alt="Pokémon" 
+          <span class="title__label" >
+         </a></li>
+
+
+          <li><a href="#" class="tile">
+         <img class="title__imag" src="CASTLE.png" alt="Pokémon" 
+          <span class="title__label" >
+          </a></li>
+
+
+          <li><a href="#" class="tile">
+          <img class="title__imag" src="METAL.png" alt="Pokémon" 
+          <span class="title__label" >
+
+          </a></li>
+        </ul>
+
+        <a href="archivihtml.html" class="more-link">Tutti i giochi ↗</a>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ============ SEZIONE 3: CONSOLE (6 riquadri, 3 colonne x 2 righe) ============ -->
+    <section class="section" aria-labelledby="titolo-console">
+      <div class="container">
+        <h2 id="titolo-console" class="section__title">Reparto console</h2>
+        <p class="section__text">Nel 2000 PlayStation 2 porta in salotto nuovi mondi, storie indimenticabili e film in DVD. Una libreria di giochi vastissima e il DualShock 2 tra le mani: per molti, il suono di avvio è ancora l’inizio di un’epoca.</p>
+
+        <ul class="grid grid--3">
+          <!-- CARD CONSOLE: l'immagine va in .console__img -->
+          <li><a href="playstation2.html" class="console">
+
+            <span class="console__img"><img src="play2.jpg" alt="PlayStation" </span>
+            <span class="console__body"><strong>PlayStation 2</strong><span>Piccolo testo</span></span>
+          </a></li>
+
+          <li><a href="#" class="console">
+            <span class="console__img"> <img src="Nintsist.png" alt="Nintendo Entertainment System (NES)"    </span>
+            <span class="console__body"><strong>Nintendo Entertainment System (NES)</strong><span>Piccolo testo</span></span>
+          </a></li>
+
+          <li><a href="#" class="console">
+            <span class="console__img"> <img src="megasega.png" alt="SEGA Mega Driv" </span>
+            <span class="console__body"><strong>SEGA Mega Drive</strong><span>Piccolo testo</span></span>
+          </a></li>
+
+          <li><a href="#" class="console">
+            <span class="console__img">  <img src="n64.png" alt="Nintendo 64"                      </span>
+            <span class="console__body"><strong>Nintendo 64</strong><span>Piccolo testo</span></span>
+          </a></li>
+
+          <li><a href="#" class="console">
+            <span class="console__img">     <img src="dreamcast.jpg" alt="Dreamcast"     </span>
+            <span class="console__body"><strong>Dreamcast</strong><span>Piccolo testo</span></span>
+          </a></li>
+
+          <li><a href="#" class="console">
+            <span class="console__img">    <img src="Playstationlogo.png" alt="Nintendo 64"                        </span>
+            <span class="console__body"><strong>PlayStation</strong><span>Piccolo testo</span></span>
+          </a></li>
+        </ul>
+
+        <a href="archivio-console.html" class="more-link">Scopri tutte le console ↗</a>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- ============ SEZIONE 4: FIERE ============ -->
+    <article class="fair">
+  <div class="fair__img">
+    <img src="lucca.jpg" alt="Super Mario Bros">
+  </div>
+  <div class="fair__content">
+    <h3 class="fair__title">Lucca Comics &amp; Games</h3>
+    <p>Lucca Comics & Games è una fiera internazionale dedicata al fumetto, all'animazione, ai giochi (di ruolo, da tavolo, di carte), ai videogiochi e all'immaginario fantasy e fantascientifico, che si svolge a Lucca in Toscana, nei giorni tra fine ottobre e inizio novembre. È considerata la più importante rassegna europea del settore e la seconda al mondo, dopo il Comiket di Tokyo[</p>
+    <a href="lucca.html" class="more-link">Scopri ↗</a>
+  </div>
+</article>
+
+<article class="fair">
+  <div class="fair__img">
+    <img src="etna comics.png" alt="Nintendo 64">
+  </div>
+  <div class="fair__content">
+    <h3 class="fair__title">Etna Comics</h3>
+    <p>Etna Comics, Festival internazionale del Fumetto, del Gioco e della Cultura Pop, è un festival internazionale dedicato al fumetto, al cinema d'animazione, ai giochi da tavolo e ai videogiochi che si tiene annualmente a Catania presso il centro fieristico le Ciminiere.
+La fiera è una delle più importanti rassegne del fumetto in Italia</p>
+    <a href="fiere.html" class="more-link">Scopri ↗</a>
+  </div>
+</article>
+      </div>
+    </section>
+
+  </main>
+
+
+
+
+
+
+  <!-- ============ FOOTER (contenuti provvisori: dimmi cosa deve contenere) ============ -->
+ <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <!-- Colonna brand: nome, slogan e social -->
+      <div class="footer-brand">
+        <p class="footer-logo">Coin Up</p>
+        <p class="footer-tagline">Il tuo punto di riferimento per scoprire la storia, i giochi e le console che hanno fatto la storia dei videogiochi</p>
+
+        <!-- SOCIAL: sostituisci ogni .social-icon con la tua icona SVG/immagine
+             (nel design: Facebook, Instagram, un quarto social, X) -->
+        <ul class="social-list">
+          <li><a href="icona1.jpg" class="social-link" aria-label="Facebook"><span class="social-icon">f</span></a></li>
+          <li><a href="#" class="social-link" aria-label="Instagram"><span class="social-icon">ig</span></a></li>
+          <li><a href="#" class="social-link" aria-label="Social (da definire)"><span class="social-icon">●</span></a></li>
+          <li><a href="#" class="social-link" aria-label="X"><span class="social-icon">X</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne di link -->
+      <nav class="footer-col" aria-labelledby="footer-esplora">
+        <h2 id="footer-esplora" class="footer-heading">Esplora</h2>
+        <ul>
+          <li><a href="giochi.html">Giochi</a></li>
+          <li><a href="console.html">Console</a></li>
+          <li><a href="fiere-eventi.html">Fiere ed eventi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-coinup">
+        <h2 id="footer-coinup" class="footer-heading">Coinup</h2>
+        <ul>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="contatti.html">Contatti</a></li>
+          <li><a href="collabora.html">Collabora con noi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legale">
+        <h2 id="footer-legale" class="footer-heading">Legale</h2>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          <li><a href="termini-di-utilizzo.html">Termini di utilizzo</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+
+</body>
+</html>

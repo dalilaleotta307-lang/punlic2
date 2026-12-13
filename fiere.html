@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <link rel="stylesheet"href="fiere.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiere ed eventi in Italia | Coinup</title>
+  <meta name="description" content="La mappa delle fiere del fumetto in Italia, divise per area geografica: Nord, Centro e Sud.">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alkalami&family=DM+Serif+Display:ital@0;1&family=Georama:ital,wght@0,100..900;1,100..900&family=Kameron:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fiere.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAVIGAZIONE ============ -->
+  <header class="site-header">
+    <div class="container container--wide header-inner">
+      <a class="brand" href="#" aria-label="Coinup, vai alla home">
+        <img src="pac.png" alt="" width="40" height="40">
+        <span>Coinup</span>
+      </a>
+
+      <!-- Menu hamburger solo CSS: la checkbox nascosta apre/chiude il menu su mobile -->
+      <input class="nav-check visually-hidden" type="checkbox" id="nav-check" aria-label="Apri o chiudi il menu" aria-controls="menu">
+      <label class="nav-toggle" for="nav-check" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <div class="menu" id="menu">
+        <nav aria-label="Principale">
+          <ul class="nav-list">
+            <ul class="nav-list"><li><a href="index.html">Home</a></li>
+            <li><a href="archivihtml.html">Giochi</a></li>
+            <li><a href="#">Console</a></li>
+            <li><a href="fiere.html" aria-current="page">Fiere</a></li>
+          </ul>
+        </nav>
+
+        <form class="search" action="#" role="search">
+          <label class="visually-hidden" for="q">Cerca su Coinup</label>
+          <input id="q" type="search" placeholder="Cerca su COINUP...">
+          <button type="submit" aria-label="Cerca">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M10 14l-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO: titolo, introduzione e mappa ============ -->
+    <section class="page-hero container container--wide">
+      <div>
+        <h1>Fiere ed eventi in Italia</h1>
+        <p class="page-hero-intro">Accanto una mappa dove puoi visualizzare in quali regioni è presente una fiera del fumetto</p>
+      </div>
+      <figure class="map">
+        <img src="Ita.PNG" alt="Mappa dell’Italia con evidenziate in viola le regioni che ospitano una fiera del fumetto" width="800" height="800">
+       
+      </figure>
+    </section>
+
+    <!-- ============ ESPLORA: fiere per area geografica ============ -->
+    <section class="explore-areas container container--wide" aria-labelledby="esplora-title">
+      <h2 id="esplora-title">Esplora</h2>
+      <p class="areas-intro">Qui puoi trovare tutte le fiere d’Italia divise per area geografica:</p>
+
+      <div class="areas">
+
+      <div class="area">
+        <div>
+          <h3>Nord</h3>
+          <p class="area-text">Tra grandi padiglioni, community e cultura pop.</p>
+        </div>
+        <div class="events">
+          <article class="event">
+            <div>
+              <p class="event-place">Rho (MI) · Lombardia</p>
+              <h4>Milan Games Week &amp; Cartoomics</h4>
+              <p class="event-address">Fiera Milano a Rho, in Strada Statale del Sempione, 28 - 20017 Rho</p>
+              <a class="event-site" href="https://milangamesweek.it" target="_blank" rel="noopener">milangamesweek.it <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="event-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="event">
+            <div>
+              <p class="event-place">Torino · Piemonte</p>
+              <h4>Torino Comics</h4>
+              <p class="event-address">Parco della Certosa Reale a Collegno</p>
+              <a class="event-site" href="https://torinocomics.com" target="_blank" rel="noopener">torinocomics.com <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="event-arrow" aria-hidden="true">→</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="area">
+        <div>
+          <h3>Centro</h3>
+          <p class="area-text">Le passioni si incontrano, tra piazze e padiglioni.</p>
+        </div>
+        <div class="events">
+          <article class="event">
+            <div>
+              <p class="event-place">Lucca · Toscana</p>
+              <h4>Lucca Comics &amp; Games</h4>
+              <p class="event-address">Centro storico di Lucca (dentro e lungo le Mura urbane)</p>
+              <a class="event-site" href="lucca.html" target="_blank" rel="noopener">luccacomicsandgames.com <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="event-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="event">
+            <div>
+              <p class="event-place">Roma · Lazio</p>
+              <h4>Romics</h4>
+              <p class="event-address">Fiera Roma in Via Portuense 1645/1647</p>
+              <a class="event-site" href="https://romics.it" target="_blank" rel="noopener">romics.it <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="event-arrow" aria-hidden="true">→</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="area">
+        <div>
+          <h3>Sud</h3>
+          <p class="area-text">Da Napoli alla Sicilia, la community si ritrova qui.</p>
+        </div>
+        <div class="events">
+          <article class="event">
+            <div>
+              <p class="event-place">Napoli · Campania</p>
+              <h4>COMICON Napoli</h4>
+              <p class="event-address">Mostra d’Oltremare, nel quartiere Fuorigrotta di Napoli</p>
+              <a class="event-site" href="https://comicon.it" target="_blank" rel="noopener">comicon.it <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="event-arrow" aria-hidden="true">→</span>
+          </article>
+          <article class="event">
+            <div>
+              <p class="event-place">Catania · Sicilia</p>
+              <h4>Etna Comics</h4>
+              <p class="event-address">“Le Ciminiere” in Viale Africa, 12</p>
+              <a class="event-site" href="https://etnacomics.com" target="_blank" rel="noopener">etnacomics.com <span aria-hidden="true">↗</span></a>
+            </div>
+            <span class="event-arrow" aria-hidden="true">→</span>
+          </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <!-- Colonna brand: nome, slogan e social -->
+      <div class="footer-brand">
+        <p class="footer-logo">Coin Up</p>
+        <p class="footer-tagline">Il tuo punto di riferimento per scoprire la storia, i giochi e le console che hanno fatto la storia dei videogiochi</p>
+
+        <!-- SOCIAL: sostituisci ogni .social-icon con la tua icona SVG/immagine
+             (nel design: Facebook, Instagram, un quarto social, X) -->
+        <ul class="social-list">
+          <li><a href="icona1.jpg" class="social-link" aria-label="Facebook"><span class="social-icon">f</span></a></li>
+          <li><a href="#" class="social-link" aria-label="Instagram"><span class="social-icon">ig</span></a></li>
+          <li><a href="#" class="social-link" aria-label="Social (da definire)"><span class="social-icon">●</span></a></li>
+          <li><a href="#" class="social-link" aria-label="X"><span class="social-icon">X</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne di link -->
+      <nav class="footer-col" aria-labelledby="footer-esplora">
+        <h2 id="footer-esplora" class="footer-heading">Esplora</h2>
+        <ul>
+          <li><a href="giochi.html">Giochi</a></li>
+          <li><a href="console.html">Console</a></li>
+          <li><a href="fiere-eventi.html">Fiere ed eventi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-coinup">
+        <h2 id="footer-coinup" class="footer-heading">Coinup</h2>
+        <ul>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="contatti.html">Contatti</a></li>
+          <li><a href="collabora.html">Collabora con noi</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legale">
+        <h2 id="footer-legale" class="footer-heading">Legale</h2>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="cookie-policy.html">Cookie Policy</a></li>
+          <li><a href="termini-di-utilizzo.html">Termini di utilizzo</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </footer>
+
+</body>
+</html>
